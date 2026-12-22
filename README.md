@@ -10,15 +10,7 @@ Job boards only match the exact words you type. If you write "something with AI 
 
 ## How it works
 
-```mermaid
-flowchart LR
-    A[Google Form] --> B[Groq: find job titles]
-    B --> C[SerpApi: search Google Jobs]
-    C --> D[Date filter]
-    D --> E[Groq: score each job]
-    E --> F[Duplicate check]
-    F --> G[Google Sheet]
-```
+**Google Form → Groq (job titles) → SerpApi (job search) → Date filter → Groq (match score) → Duplicate check → Google Sheet**
 
 1. **Google Form:** you enter your work preferences, years of experience and skills.
 2. **Groq (Llama 3.3 70B):** turns your answers into 4 real, searchable job titles and a clean skills list.
