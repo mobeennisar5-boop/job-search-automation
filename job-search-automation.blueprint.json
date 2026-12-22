@@ -1514,9 +1514,9 @@
         "conditions": [
           [
             {
-              "a": "parseNumber({{18.detected_extensions.posted_at}})",
-              "b": "7",
-              "o": "number:lessorequal"
+              "a": "{{18.detected_extensions.posted_at}}",
+              "b": "^(\\d+\\+? (second|minute|hour)s?|[1-7] days?) ago",
+              "o": "text:pattern:ci"
             }
           ],
           [
@@ -2006,7 +2006,7 @@
           [
             {
               "a": "B",
-              "b": "{{24.score}}",
+              "b": "{{18.source_link}}",
               "o": "text:equal"
             }
           ]
@@ -2234,7 +2234,7 @@
           {
             "name": "7",
             "type": "text",
-            "label": "(H)"
+            "label": "Job Title (H)"
           },
           {
             "name": "8",
@@ -2820,7 +2820,8 @@
                   "3": "{{18.location}}",
                   "4": "{{24.score}}",
                   "5": "{{24.reason}}",
-                  "6": "{{18.via}}"
+                  "6": "{{18.via}}",
+                  "7": "{{18.title}}"
                 },
                 "sheetId": "Sheet1",
                 "spreadsheetId": "/YOUR_SPREADSHEET_ID",
@@ -3012,7 +3013,7 @@
                       {
                         "name": "7",
                         "type": "text",
-                        "label": "(H)"
+                        "label": "Job Title (H)"
                       },
                       {
                         "name": "8",
@@ -3121,6 +3122,18 @@
                       ]
                     ]
                   }
+                ]
+              },
+              "filter": {
+                "name": "New job",
+                "conditions": [
+                  [
+                    {
+                      "a": "{{26.`__IMTLENGTH__`}}",
+                      "b": "0",
+                      "o": "number:equal"
+                    }
+                  ]
                 ]
               }
             }
